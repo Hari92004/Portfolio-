@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgWeb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030F1A" />
+      <stop offset="100%" stop-color="#091A28" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgWeb)" />
+
+  <!-- 2D Web Dashboard Interface Shell -->
+  <g transform="translate(60, 40)">
+    <!-- Browser Window Frame -->
+    <rect width="680" height="370" rx="12" fill="#071724" stroke="#1E374D" stroke-width="1.5" />
+    
+    <!-- Titlebar -->
+    <rect width="680" height="42" rx="12" fill="#040F18" />
+    <circle cx="25" cy="21" r="5" fill="#EF4444" />
+    <circle cx="42" cy="21" r="5" fill="#F59E0B" />
+    <circle cx="59" cy="21" r="5" fill="#10B981" />
+    <rect x="90" y="10" width="280" height="22" rx="6" fill="#0A1E2D" stroke="#1D3C52" stroke-width="1" />
+    <text x="110" y="25" fill="#64748B" font-family="monospace" font-size="10">https://hari-pangi.dev/dashboard</text>
+
+    <!-- Sidebar -->
+    <rect x="0" y="42" width="160" height="328" fill="#05121E" />
+    <line x1="160" y1="42" x2="160" y2="370" stroke="#1E374D" stroke-width="1" />
+    <!-- Sidebar Items -->
+    <rect x="15" y="65" width="130" height="28" rx="6" fill="#E5B358" fill-opacity="0.15" stroke="#E5B358" stroke-width="1" />
+    <text x="30" y="83" fill="#E5B358" font-family="monospace" font-size="11" font-weight="bold">Overview</text>
+    <text x="30" y="125" fill="#94A3B8" font-family="monospace" font-size="11">Analytics</text>
+    <text x="30" y="165" fill="#94A3B8" font-family="monospace" font-size="11">Projects</text>
+    <text x="30" y="205" fill="#94A3B8" font-family="monospace" font-size="11">API Tokens</text>
+    <text x="30" y="245" fill="#94A3B8" font-family="monospace" font-size="11">Settings</text>
+
+    <!-- Main Content Panel -->
+    <g transform="translate(180, 60)">
+      <!-- Metric Cards -->
+      <rect x="0" y="0" width="150" height="75" rx="8" fill="#091E2E" stroke="#1E3A50" stroke-width="1" />
+      <text x="15" y="25" fill="#94A3B8" font-family="monospace" font-size="10">PAGE SPEED</text>
+      <text x="15" y="55" fill="#10B981" font-family="monospace" font-size="20" font-weight="bold">99 / 100</text>
+
+      <rect x="165" y="0" width="150" height="75" rx="8" fill="#091E2E" stroke="#1E3A50" stroke-width="1" />
+      <text x="180" y="25" fill="#94A3B8" font-family="monospace" font-size="10">BUNDLED SIZE</text>
+      <text x="180" y="55" fill="#E5B358" font-family="monospace" font-size="20" font-weight="bold">81.6 kB</text>
+
+      <rect x="330" y="0" width="150" height="75" rx="8" fill="#091E2E" stroke="#1E3A50" stroke-width="1" />
+      <text x="345" y="25" fill="#94A3B8" font-family="monospace" font-size="10">REACT CORE</text>
+      <text x="345" y="55" fill="#38BDF8" font-family="monospace" font-size="20" font-weight="bold">v19.0.0</text>
+
+      <!-- Analytics Graph Representation -->
+      <rect x="0" y="95" width="480" height="190" rx="8" fill="#081A28" stroke="#1E3A50" stroke-width="1" />
+      <text x="20" y="125" fill="#E5B358" font-family="monospace" font-size="12" font-weight="bold">Performance &amp; Traffic Velocity</text>
+      
+      <!-- Chart line -->
+      <polyline points="30,240 100,210 170,225 240,165 310,185 380,140 450,150" fill="none" stroke="#E5B358" stroke-width="2.5" />
+      <polyline points="30,240 100,210 170,225 240,165 310,185 380,140 450,150 450,260 30,260" fill="#E5B358" fill-opacity="0.08" />
+    </g>
+  </g>
+</svg>
+

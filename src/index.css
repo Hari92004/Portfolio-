@@ -1,0 +1,685 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Doto:wght@100..900&family=DotGothic16&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&family=Poppins:ital,wght@0,400;0,600;0,700;0,900;1,200&family=Patrick+Hand&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #EAEAEA;
+  color: #14171A;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.dark-mode body {
+  background-color: #0A0C0F !important;
+  color: #FFFFFF !important;
+}
+
+/* Scrollbar Suppression Utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Gold Gradient */
+.gold-gradient {
+  background: linear-gradient(135deg, #FFF1C2 0%, #E5B358 50%, #B88226 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Nothing Phone Dotted Matrix Font (NDot 57 / Doto) */
+.font-nothing {
+  font-family: 'Doto', 'DotGothic16', monospace, sans-serif !important;
+  font-variation-settings: 'ROND' 100 !important;
+}
+
+/* Lilita One Utility Class */
+.lilita-one-regular {
+  font-family: "Lilita One", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal;
+}
+
+/* Bangers Utility Class */
+.bangers-regular {
+  font-family: "Bangers", system-ui !important;
+  font-weight: 400 !important;
+  font-style: normal;
+}
+
+/* Poppins Utility Classes */
+.poppins-light {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.poppins-medium {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-black {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.poppins-extralight-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+/* Roboto Condensed Utility Classes */
+.roboto-condensed {
+  font-family: "Roboto Condensed", sans-serif !important;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+.roboto-condensed-bold {
+  font-family: "Roboto Condensed", sans-serif !important;
+  font-optical-sizing: auto;
+  font-weight: 700 !important;
+  font-style: normal;
+}
+
+.roboto-condensed-black {
+  font-family: "Roboto Condensed", sans-serif !important;
+  font-optical-sizing: auto;
+  font-weight: 900 !important;
+  font-style: normal;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04151F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0E202C;
+  border-radius: 9999px;
+  border: 1px solid rgba(229, 179, 88, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5B358;
+}
+
+/* Bottom-to-Top Slide-Up Entrance on Page Load (Runs once on load, keeps static after) */
+@keyframes slideUpOnLoad {
+  0% {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-on-load {
+  animation: slideUpOnLoad 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+:root {
+  --theme-transition-duration: 2500ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --theme-transition-duration: 2300ms;
+  }
+}
+
+/* =========================================================================
+   RAZOR-THIN 1PX TRAVELING SEAM LINE (Zero Gap, No Thick Frosted Box)
+   - Desktop / Laptop: 2300ms
+   - Mobile: 2500ms
+   ========================================================================= */
+
+@keyframes darkFogBeamSweepBottomToTop {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  98% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+}
+
+@keyframes lightFogBeamSweepTopToBottom {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  98% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.animate-fog-beam-to-dark {
+  animation: darkFogBeamSweepBottomToTop var(--theme-transition-duration) cubic-bezier(0.32, 0.05, 0.28, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fog-beam-to-light {
+  animation: lightFogBeamSweepTopToBottom var(--theme-transition-duration) cubic-bezier(0.32, 0.05, 0.28, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* =========================================================================
+   PROGRESSIVE VIEW TRANSITION REVEAL (Mode changes as beam travels)
+   ========================================================================= */
+
+::view-transition-group(root) {
+  animation-duration: var(--theme-transition-duration);
+  animation-timing-function: cubic-bezier(0.32, 0.05, 0.28, 1);
+}
+
+/* Light to Dark Wipe (Bottom to Top) */
+.transitioning-to-dark::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+.transitioning-to-dark::view-transition-new(root) {
+  animation: wipeUpToDark var(--theme-transition-duration) cubic-bezier(0.32, 0.05, 0.28, 1) forwards;
+  z-index: 2;
+}
+
+@keyframes wipeUpToDark {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Dark to Light Wipe (Top to Bottom) */
+.transitioning-to-light::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+.transitioning-to-light::view-transition-new(root) {
+  animation: wipeDownToLight var(--theme-transition-duration) cubic-bezier(0.32, 0.05, 0.28, 1) forwards;
+  z-index: 2;
+}
+
+@keyframes wipeDownToLight {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Traveling Fog Beam in View Transition Tree */
+::view-transition-group(fog-beam) {
+  z-index: 999999;
+  animation-duration: var(--theme-transition-duration);
+  animation-timing-function: cubic-bezier(0.32, 0.05, 0.28, 1);
+}
+
+.transitioning-to-dark::view-transition-group(fog-beam) {
+  animation: darkFogBeamSweepBottomToTop var(--theme-transition-duration) cubic-bezier(0.32, 0.05, 0.28, 1) forwards;
+}
+
+.transitioning-to-light::view-transition-group(fog-beam) {
+  animation: lightFogBeamSweepTopToBottom var(--theme-transition-duration) cubic-bezier(0.32, 0.05, 0.28, 1) forwards;
+}
+
+::view-transition-old(fog-beam),
+::view-transition-new(fog-beam) {
+  animation: none;
+}
+
+/* =========================================================================
+   FROSTED BLACK & ORANGE DARK THEME ("baas white ke jagah frostatet black")
+   ========================================================================= */
+
+.dark-mode {
+  color-scheme: dark;
+}
+
+/* Background canvas transitions */
+.dark-mode,
+.dark-mode body,
+.dark-mode main,
+.dark-mode section,
+.dark-mode #home,
+.dark-mode #about,
+.dark-mode #certifications,
+.dark-mode #experience,
+.dark-mode #skills,
+.dark-mode #projects,
+.dark-mode #contributions,
+.dark-mode #contact {
+  background-color: #0A0C0F !important;
+  color: #FFFFFF !important;
+}
+
+/* Section Dividers: Turn black lines into clean white lines */
+.dark-mode .bg-\[\#EAEAEA\] {
+  background-color: #0A0C0F !important;
+}
+
+.dark-mode [aria-hidden="true"] .bg-\[\#14171A\] {
+  background-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.dark-mode [aria-hidden="true"] .bg-\[\#14171A\]\/75 {
+  background-color: rgba(234, 168, 39, 0.5) !important;
+}
+
+/* Outer Application Wrapper Border */
+.dark-mode .border-\[\#14171A\] {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* All white cards become Frosted Black Glass */
+.dark-mode .bg-white,
+.dark-mode .bg-white\/80,
+.dark-mode .bg-white\/85,
+.dark-mode .bg-white\/90,
+.dark-mode .bg-white\/95 {
+  background-color: rgba(18, 21, 26, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+
+/* Frosted Card Hover */
+.dark-mode .bg-white:hover,
+.dark-mode .bg-white\/80:hover,
+.dark-mode .bg-white\/85:hover,
+.dark-mode .bg-white\/90:hover {
+  border-color: rgba(234, 168, 39, 0.6) !important;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(234, 168, 39, 0.3) !important;
+}
+
+/* Connect Links & Buttons: Turn ORANGE on hover in Dark Mode ("hover pe orange color") */
+.dark-mode a.hover\:bg-\[\#EAA827\]:hover,
+.dark-mode button.hover\:bg-\[\#EAA827\]:hover,
+.dark-mode .hover\:bg-\[\#EAA827\]:hover,
+.dark-mode [aria-label="GitHub"]:hover,
+.dark-mode [aria-label="LinkedIn"]:hover,
+.dark-mode [aria-label="Twitter"]:hover,
+.dark-mode [aria-label="Instagram"]:hover,
+.dark-mode [aria-label="Facebook"]:hover {
+  background-color: #EAA827 !important;
+  border-color: #EAA827 !important;
+  color: #14171A !important;
+  box-shadow: 0 4px 14px rgba(234, 168, 39, 0.45) !important;
+}
+
+.dark-mode a.hover\:bg-\[\#EAA827\]:hover svg,
+.dark-mode button.hover\:bg-\[\#EAA827\]:hover svg,
+.dark-mode .hover\:bg-\[\#EAA827\]:hover svg,
+.dark-mode [aria-label="GitHub"]:hover svg,
+.dark-mode [aria-label="LinkedIn"]:hover svg,
+.dark-mode [aria-label="Twitter"]:hover svg,
+.dark-mode [aria-label="Instagram"]:hover svg,
+.dark-mode [aria-label="Facebook"]:hover svg,
+.dark-mode a.hover\:bg-\[\#EAA827\]:hover span,
+.dark-mode button.hover\:bg-\[\#EAA827\]:hover span,
+.dark-mode .hover\:bg-\[\#EAA827\]:hover span {
+  color: #14171A !important;
+  stroke: #14171A !important;
+  fill: #14171A !important;
+}
+
+/* Subtle inner backgrounds (slate, light blacks) */
+.dark-mode .bg-slate-50,
+.dark-mode .bg-slate-100,
+.dark-mode .bg-black\/\[0\.03\],
+.dark-mode .bg-black\/\[0\.04\],
+.dark-mode .bg-black\/5 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+
+/* Organization & Education Logo Containers in Dark Mode: soft white background ("halka white") */
+.dark-mode .bg-slate-50:has(img),
+.dark-mode div:has(> img[src*="logo"]),
+.dark-mode .w-14.h-14.rounded-2xl.bg-slate-50,
+.dark-mode .w-12.h-12.rounded-xl.bg-slate-50,
+.dark-mode .w-9.h-9.rounded-lg.bg-slate-50,
+.dark-mode .w-7.h-7.rounded-lg.bg-slate-50,
+.dark-mode .w-6.h-6.rounded-md.bg-slate-50 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.dark-mode .bg-slate-50:has(img) img,
+.dark-mode div:has(> img[src*="logo"]) img,
+.dark-mode .w-14.h-14.bg-slate-50 img,
+.dark-mode .w-12.h-12.bg-slate-50 img,
+.dark-mode .w-9.h-9.bg-slate-50 img,
+.dark-mode .w-7.h-7.bg-slate-50 img,
+.dark-mode .w-6.h-6.bg-slate-50 img {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+}
+
+/* Everything that was black becomes PURE WHITE in Dark Mode */
+.dark-mode .text-\[\#14171A\],
+.dark-mode .text-black,
+.dark-mode .text-black\/95,
+.dark-mode .text-black\/90,
+.dark-mode .text-black\/85,
+.dark-mode .text-black\/80,
+.dark-mode .text-black\/75,
+.dark-mode .text-black\/70,
+.dark-mode .text-black\/65,
+.dark-mode .text-black\/60,
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6,
+.dark-mode strong,
+.dark-mode b {
+  color: #FFFFFF !important;
+}
+
+.dark-mode .text-black\/55,
+.dark-mode .text-black\/50,
+.dark-mode .text-black\/45,
+.dark-mode .text-black\/40,
+.dark-mode .text-black\/35,
+.dark-mode .text-black\/30 {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* SVGs & Icons that were black become white */
+.dark-mode svg.text-\[\#14171A\],
+.dark-mode svg.text-black,
+.dark-mode svg.text-black\/80,
+.dark-mode svg.text-black\/70,
+.dark-mode svg.text-black\/60,
+.dark-mode svg.text-black\/40 {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+.dark-mode svg[fill="currentColor"].text-\[\#14171A\],
+.dark-mode svg[fill="currentColor"].text-black {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* Black Badges & Buttons become WHITE with dark text in Dark Mode */
+.dark-mode .bg-\[\#14171A\]:not(nav):not(.border-\[\#14171A\]) {
+  background-color: #FFFFFF !important;
+  color: #14171A !important;
+}
+
+.dark-mode .bg-\[\#14171A\]:not(nav) span,
+.dark-mode .bg-\[\#14171A\]:not(nav) p {
+  color: #14171A !important;
+}
+
+/* Next.js Badge in Dark Mode */
+.dark-mode span.bg-\[\#14171A\].rounded-full {
+  background-color: #FFFFFF !important;
+  color: #14171A !important;
+}
+
+/* Section Header Lines & Dots */
+.dark-mode .bg-black\/20 {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.dark-mode .border-black\/30 {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+/* Borders & Dividers */
+.dark-mode .border-black,
+.dark-mode .border-black\/25,
+.dark-mode .border-black\/20,
+.dark-mode .border-black\/15,
+.dark-mode .border-black\/10,
+.dark-mode .border-black\/5 {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.dark-mode .divide-black\/15>*+*,
+.dark-mode .divide-black\/10>*+* {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Orange / Amber Accents & Badges Pop */
+.dark-mode .bg-\[\#EAA827\] {
+  background-color: #EAA827 !important;
+  color: #14171A !important;
+}
+
+.dark-mode .bg-\[\#EAA827\] *,
+.dark-mode .bg-\[\#EAA827\] span,
+.dark-mode .bg-\[\#EAA827\] p,
+.dark-mode .bg-\[\#EAA827\] h4,
+.dark-mode .bg-\[\#EAA827\] h5,
+.dark-mode .bg-\[\#EAA827\] a {
+  color: #14171A !important;
+}
+
+.dark-mode .text-\[\#EAA827\] {
+  color: #EAA827 !important;
+}
+
+.dark-mode .border-\[\#EAA827\],
+.dark-mode .border-\[\#EAA827\]\/30,
+.dark-mode .border-\[\#EAA827\]\/40 {
+  border-color: rgba(234, 168, 39, 0.6) !important;
+}
+
+.dark-mode .bg-\[\#EAA827\]\/10,
+.dark-mode .bg-\[\#EAA827\]\/15,
+.dark-mode .bg-\[\#EAA827\]\/20 {
+  background-color: rgba(234, 168, 39, 0.2) !important;
+}
+
+/* "Let's Work Together" yellow card in About section */
+.dark-mode #about .rounded-2xl.bg-\[\#EAA827\] {
+  background-color: #EAA827 !important;
+  color: #14171A !important;
+}
+
+.dark-mode #about .rounded-2xl.bg-\[\#EAA827\] * {
+  color: #14171A !important;
+}
+
+.dark-mode #about .rounded-2xl.bg-\[\#EAA827\] a {
+  color: #14171A !important;
+}
+
+/* Character thin ring in About section */
+.dark-mode #about .w-52.h-52.rounded-full {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Vertical Running labels */
+.dark-mode .text-black\/40.select-none {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Interactive modal in Experience */
+.dark-mode .fixed.inset-0 .bg-white {
+  background-color: #12151A !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white * {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white h3,
+.dark-mode .fixed.inset-0 .bg-white h4,
+.dark-mode .fixed.inset-0 .bg-white h5,
+.dark-mode .fixed.inset-0 .bg-white p,
+.dark-mode .fixed.inset-0 .bg-white span,
+.dark-mode .fixed.inset-0 .bg-white li {
+  color: #FFFFFF !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white ul li,
+.dark-mode .fixed.inset-0 .bg-white ul li span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-slate-50 {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-slate-100 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-\[\#EAA827\]\/10 {
+  background-color: rgba(234, 168, 39, 0.12) !important;
+  border-color: rgba(234, 168, 39, 0.35) !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-\[\#EAA827\]\/10 span {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-\[\#EAA827\]\/10 h4 {
+  color: #FFFFFF !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-black\/\[0\.04\] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-\[\#14171A\] {
+  background-color: #FFFFFF !important;
+  color: #14171A !important;
+}
+
+.dark-mode .fixed.inset-0 .bg-white .bg-\[\#14171A\]:hover {
+  background-color: #EAA827 !important;
+  color: #14171A !important;
+}
+
+/* Footer Base & Reset */
+footer button {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Footer in Dark Mode */
+.dark-mode footer {
+  background-color: #07090B !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+}
+
+.dark-mode footer h4 {
+  color: #FFFFFF !important;
+}
+
+.dark-mode footer ul a,
+.dark-mode footer ul span,
+.dark-mode footer ul button,
+.dark-mode footer button,
+.dark-mode footer p {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.dark-mode footer ul a:hover,
+.dark-mode footer ul span:hover,
+.dark-mode footer ul button:hover,
+.dark-mode footer button:hover {
+  color: #EAA827 !important;
+}
+
+.dark-mode footer .border-black\/15 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Footer Copyright & Location Text High Contrast */
+footer .location-text,
+footer .location-dot {
+  color: #14171A !important;
+}
+
+.dark-mode footer .location-text {
+  color: #FFFFFF !important;
+}
+
+.dark-mode footer .location-dot {
+  color: rgba(255, 255, 255, 0.4) !important;
+}

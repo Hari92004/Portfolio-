@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgIot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04121E" />
+      <stop offset="100%" stop-color="#081E2E" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgIot)" />
+
+  <!-- PCB Circuit Trace Grid (2D Blueprint) -->
+  <g stroke="#132F42" stroke-width="1.5" fill="none">
+    <path d="M 50 100 H 250 V 220 H 320" />
+    <path d="M 50 160 H 180 V 300 H 320" />
+    <path d="M 50 350 H 220 V 260 H 320" />
+    <path d="M 480 180 H 600 V 100 H 750" />
+    <path d="M 480 240 H 630 V 320 H 750" />
+  </g>
+
+  <!-- ESP32 Microcontroller Module Board -->
+  <g transform="translate(320, 120)">
+    <rect width="160" height="210" rx="8" fill="#0C283B" stroke="#38BDF8" stroke-width="2" />
+    
+    <!-- Metal Shield Can (ESP-WROOM-32) -->
+    <rect x="25" y="50" width="110" height="110" rx="4" fill="#061824" stroke="#E5B358" stroke-width="1.5" />
+    <text x="80" y="95" fill="#E5B358" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">ESP32-WROOM</text>
+    <text x="80" y="115" fill="#94A3B8" font-family="monospace" font-size="10" text-anchor="middle">240 MHz &#8226; Dual Core</text>
+    <text x="80" y="135" fill="#38BDF8" font-family="monospace" font-size="9" text-anchor="middle">Wi-Fi + BLE 4.2</text>
+
+    <!-- Antenna Meander Trace on top of module -->
+    <path d="M 40 40 V 20 H 55 V 35 H 70 V 20 H 85 V 35 H 100 V 20 H 120 V 40" fill="none" stroke="#E5B358" stroke-width="2" />
+
+    <!-- Pin Headers Left & Right -->
+    <g fill="#E5B358">
+      <rect x="-8" y="30" width="8" height="8" rx="1" /><rect x="-8" y="55" width="8" height="8" rx="1" />
+      <rect x="-8" y="80" width="8" height="8" rx="1" /><rect x="-8" y="105" width="8" height="8" rx="1" />
+      <rect x="-8" y="130" width="8" height="8" rx="1" /><rect x="-8" y="155" width="8" height="8" rx="1" />
+      <rect x="160" y="30" width="8" height="8" rx="1" /><rect x="160" y="55" width="8" height="8" rx="1" />
+      <rect x="160" y="80" width="8" height="8" rx="1" /><rect x="160" y="105" width="8" height="8" rx="1" />
+      <rect x="160" y="130" width="8" height="8" rx="1" /><rect x="160" y="155" width="8" height="8" rx="1" />
+    </g>
+
+    <!-- Status LEDs -->
+    <circle cx="40" cy="185" r="4" fill="#EF4444" />
+    <circle cx="120" cy="185" r="4" fill="#10B981" />
+  </g>
+
+  <!-- Left Telemetry Panel -->
+  <rect x="40" y="40" width="230" height="60" rx="8" fill="#071724" stroke="#1D3C52" stroke-width="1.5" />
+  <text x="55" y="65" fill="#E5B358" font-family="monospace" font-size="12" font-weight="bold">MICROCONTROLLER NODE</text>
+  <text x="55" y="85" fill="#94A3B8" font-family="monospace" font-size="11">PROTOCOL: MQTT &#8226; UART</text>
+
+  <!-- Right Telemetry Panel (Signal Stream) -->
+  <rect x="530" y="40" width="230" height="60" rx="8" fill="#071724" stroke="#1D3C52" stroke-width="1.5" />
+  <text x="545" y="65" fill="#10B981" font-family="monospace" font-size="12" font-weight="bold">TELEMETRY STREAM: 100 Hz</text>
+  <text x="545" y="85" fill="#38BDF8" font-family="monospace" font-size="11">PACKET LOSS: 0.00%</text>
+
+  <!-- Oscilloscope Waveform (Bottom) -->
+  <g transform="translate(40, 360)">
+    <rect width="720" height="60" rx="8" fill="#05121D" stroke="#1D3C52" stroke-width="1" />
+    <path d="M 20 30 Q 60 5 100 30 T 180 30 T 260 30 T 340 30 T 420 30 T 500 30 T 580 30 T 660 30 T 700 30" fill="none" stroke="#10B981" stroke-width="2" />
+  </g>
+</svg>
+
