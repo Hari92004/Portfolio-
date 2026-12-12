@@ -202,7 +202,7 @@ export default function App() {
         ) : (
           <>
             <main>
-              <HeroSection />
+              <HeroSection hasEntered={hasEntered} />
               <SectionDivider />
               <AboutSection />
               <SectionDivider />

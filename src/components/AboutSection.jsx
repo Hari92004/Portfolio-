@@ -9,8 +9,8 @@ export default function AboutSection() {
       location: 'Bhawanipatna, Kalahandi',
       period: '2023 - 2027',
       score: '8.2 CGPA',
-      badgeBg: 'bg-[#EAA827]',
-      badgeText: 'text-black',
+      badgeBg: 'bg-[#14171A]',
+      badgeText: 'text-white',
       subjects: 'Computer Science & Engineering',
       logo: '/assets/education/gcek-logo.png',
       current: true,
@@ -172,15 +172,9 @@ export default function AboutSection() {
                             loading="eager"
                           />
                         </div>
-                        {item.current ? (
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAA827]/20 text-black border border-[#EAA827]/40">
-                            Current
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-mono font-medium text-black/40 uppercase tracking-wider">
-                            Completed
-                          </span>
-                        )}
+                        <span className="text-[10px] font-mono font-medium text-black/40 uppercase tracking-wider">
+                          {item.current ? 'Current' : 'Completed'}
+                        </span>
                       </div>
 
                       {/* Degree / Examination */}

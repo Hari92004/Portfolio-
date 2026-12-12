@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from './SocialIcons';
+import HariLedMatrix from './HariLedMatrix';
 
 export default function Footer({ onNavigateLegal }) {
   const [currentTime, setCurrentTime] = useState('');
@@ -315,37 +316,23 @@ export default function Footer({ onNavigateLegal }) {
 
         </div>
 
-        {/* ================= NOTHING PHONE DOT-MATRIX DISPLAY: "Hari" ================= */}
-        <div className="pt-4 sm:pt-6 pb-0 relative border-t border-black/10 dark:border-white/10">
+      </div>
 
-          {/* Back to Top Circular Button (Positioned at bottom-left) */}
-          <div className="absolute left-1 sm:left-2 bottom-2 sm:bottom-3 z-20">
-            <button
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/20 dark:border-white/20 bg-white/70 dark:bg-black/50 backdrop-blur-sm flex items-center justify-center text-black/70 dark:text-white/70 hover:bg-[#EAA827] hover:border-[#EAA827] hover:text-black dark:hover:bg-[#EAA827] dark:hover:text-black transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 group"
-            >
-              <ArrowUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-            </button>
-          </div>
+      {/* ================= FULL-WIDTH EDGE-TO-EDGE PARTICLE DISPLAY: "HARI" ================= */}
+      <div className="w-full pt-4 sm:pt-6 pb-2 relative border-t border-black/10 dark:border-white/10">
 
-          {/* Dotted Matrix Name Display in Nothing Phone Font: "Hari" (Title Case) */}
-          <div className="w-full overflow-hidden select-none py-0 text-center relative">
-            {/* Subtle Architectural Hairline Baseline */}
-            <div className="absolute bottom-1 inset-x-0 h-[1px] bg-black/10 dark:bg-white/10 pointer-events-none" />
-
-            <span
-              className="font-nothing inline-block font-black tracking-[0.06em] sm:tracking-[0.08em] md:tracking-[0.1em] text-[16vw] sm:text-[15vw] md:text-[14vw] lg:text-[170px] xl:text-[210px] leading-none transition-colors duration-300 text-black/25 dark:text-white/20 hover:text-[#EAA827] dark:hover:text-[#EAA827] cursor-default"
-              style={{
-                fontFamily: "'Doto', 'DotGothic16', monospace, sans-serif",
-                fontVariationSettings: "'ROND' 100",
-              }}
-            >
-              Hari
-            </span>
-          </div>
-
+        {/* Back to Top Circular Button (Positioned at bottom-left) */}
+        <div className="absolute left-4 sm:left-6 bottom-4 sm:bottom-5 z-20">
+          <button
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/20 dark:border-white/25 bg-white/70 dark:bg-black/50 backdrop-blur-sm flex items-center justify-center text-black/70 dark:text-white/80 hover:bg-[#F2A91E] hover:border-[#F2A91E] hover:text-black dark:hover:bg-[#F2A91E] dark:hover:text-black transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 group cursor-pointer"
+          >
+            <ArrowUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+          </button>
         </div>
+
+        <HariLedMatrix />
 
       </div>
     </footer>

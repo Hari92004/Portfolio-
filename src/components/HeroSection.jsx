@@ -17,10 +17,25 @@ const bannerImages = [
   "/assets/banners/pic4.jpg"
 ];
 
-export default function HeroSection() {
+// Ensures the 3D flip plays strictly once per full page load/refresh
+let hasPlayedProfileFlip = false;
+
+export default function HeroSection({ hasEntered = true }) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isFlipping, setIsFlipping] = useState(false);
+
+  useEffect(() => {
+    if (hasEntered && !hasPlayedProfileFlip) {
+      setIsFlipping(true);
+    }
+  }, [hasEntered]);
+
+  const handleFlipEnd = () => {
+    hasPlayedProfileFlip = true;
+    setIsFlipping(false);
+  };
 
   useEffect(() => {
     const fullText = roles[roleIndex];
@@ -71,17 +86,32 @@ export default function HeroSection() {
               <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#EAA827]" />
             </div>
 
-            {/* 2. Profile Photo (Overlapping the Banner) & Information */}
+            {/* 2. Profile Photo (3D One-Time Flip on Page Load) & Information */}
             <div className="px-5 sm:px-6 relative z-20">
-              <div className="relative -mt-16 sm:-mt-20 inline-block">
-                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-white bg-[#D2D2DC] shadow-xl overflow-hidden flex items-center justify-center">
-                  <img
-                    src="/pixel-avatar.jpg"
-                    alt="Hari Pangi"
-                    className="w-full h-full object-cover [image-rendering:pixelated] animate-slide-up-on-load"
-                  />
+              <div className="relative -mt-16 sm:-mt-20 inline-block profile-flip-scene">
+                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full shadow-xl">
+                  <div
+                    className={`profile-flip-card ${isFlipping ? 'animate-profile-flip-once' : ''}`}
+                    onAnimationEnd={handleFlipEnd}
+                  >
+                    {/* Front Face: Animated Pixel Avatar (Permanent Default) */}
+                    <div className="profile-flip-face border-4 border-white bg-[#D2D2DC] flex items-center justify-center">
+                      <img
+                        src="/pixel-avatar.jpg"
+                        alt="Hari Pangi Avatar"
+                        className="w-full h-full object-cover [image-rendering:pixelated]"
+                      />
+                    </div>
+                    {/* Back Face: Original Profile Photo (Revealed on 180° Flip) */}
+                    <div className="profile-flip-face profile-flip-back border-4 border-white bg-[#14171A] flex items-center justify-center">
+                      <img
+                        src="/original-profile.jpg"
+                        alt="Hari Pangi"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  </div>
                 </div>
-                <span className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white ring-2 ring-emerald-500/20" />
               </div>
 
               {/* 3. Name & Verification */}

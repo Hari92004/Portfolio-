@@ -34,8 +34,8 @@ export default function ExperienceSection() {
       period: '18 May – 17 June 2026',
       type: 'Onsite R&D • Chandipur',
       logo: '/assets/certifications/drdo-logo.png',
-      badgeBg: 'bg-[#EAA827]',
-      badgeText: 'text-black',
+      badgeBg: 'bg-[#14171A]',
+      badgeText: 'text-white',
       featured: true,
       project: 'Doppler Radar & Acoustic Signal Processing GUI',
       summary: 'Developed an interactive signal analysis GUI and executed digital filtering pipelines for radar and acoustic wave telemetry.',
@@ -200,7 +200,7 @@ export default function ExperienceSection() {
                     <h4 className="text-xs sm:text-sm font-sans font-bold text-black/90 truncate leading-snug">
                       {item.organization}
                     </h4>
-                    <span className="inline-block text-[9px] font-mono font-bold uppercase tracking-wider text-[#EAA827] bg-[#EAA827]/10 px-2 py-0.5 rounded border border-[#EAA827]/30 mt-0.5 truncate max-w-full">
+                    <span className="block text-[9px] font-mono font-medium uppercase tracking-wider text-black/45 mt-0.5 truncate max-w-full">
                       {item.domain}
                     </span>
                   </div>
