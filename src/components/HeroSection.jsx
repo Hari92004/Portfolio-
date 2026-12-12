@@ -1,12 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Terminal, ChevronRight, Cpu, Code2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon, FacebookIcon } from './SocialIcons';
+import ParticleBanner from './ParticleBanner';
 
 const roles = [
   "AI & ML Engineer",
   "Web Developer",
   "Full Stack Developer",
   "Embedded Systems & Robotics"
+];
+
+const bannerImages = [
+  "/assets/banners/pic1.jpg",
+  "/assets/banners/pic2.jpg",
+  "/assets/banners/pic3.jpg",
+  "/assets/banners/pic4.jpg"
 ];
 
 export default function HeroSection() {
@@ -52,13 +60,19 @@ export default function HeroSection() {
         <div className="block md:hidden w-full bg-white border-b sm:border border-black/10 rounded-none sm:rounded-3xl shadow-none sm:shadow-lg overflow-hidden mb-0 sm:mb-6 flex flex-col">
 
           <div>
-            {/* 1. Fullscreen Minimalist LinkedIn Banner */}
-            <div className="relative w-full h-44 sm:h-48 bg-gradient-to-r from-[#14171A] via-[#222A30] to-[#14171A] p-5 overflow-hidden">
+            {/* 1. Fullscreen Cinematic Particle Banner Transition */}
+            <div className="relative w-full h-44 sm:h-48 bg-[#14171A] overflow-hidden">
+              <ParticleBanner images={bannerImages} />
+
+              {/* Subtle Gradient Overlay for Avatar & Bar Contrast */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#14171A]/70 via-[#14171A]/15 to-black/15 pointer-events-none" />
+
+              {/* Bottom Gold Accent Bar (Behind Avatar) */}
               <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#EAA827]" />
             </div>
 
             {/* 2. Profile Photo (Overlapping the Banner) & Information */}
-            <div className="px-5 sm:px-6 relative">
+            <div className="px-5 sm:px-6 relative z-20">
               <div className="relative -mt-16 sm:-mt-20 inline-block">
                 <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-white bg-[#D2D2DC] shadow-xl overflow-hidden flex items-center justify-center">
                   <img

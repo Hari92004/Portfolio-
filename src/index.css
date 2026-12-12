@@ -114,23 +114,17 @@ body {
   font-style: normal;
 }
 
-/* Smooth Scrollbar */
+/* Hide Visible Scrollbar Globally (Scrolling Remains Enabled) */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #04151F;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #0E202C;
-  border-radius: 9999px;
-  border: 1px solid rgba(229, 179, 88, 0.2);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #E5B358;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Bottom-to-Top Slide-Up Entrance on Page Load (Runs once on load, keeps static after) */
