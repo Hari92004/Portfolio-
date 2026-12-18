@@ -1,64 +1,32 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { GithubIcon } from './SocialIcons';
+import { ArrowRight } from 'lucide-react';
+import { projectCategories } from '../data/projectsData';
 
-export default function ProjectsSection() {
-  const projects = [
-    {
-      id: 'project-aiml',
-      title: 'AI/ML Projects',
-      category: 'AI / Machine Learning',
-      affiliation: 'Computer Vision',
-      image: '/assets/projects/ai-vision.png',
-      tags: ['PyTorch', 'OpenCV', 'Python', 'CNN', 'NumPy'],
-      github: 'https://github.com/Hari92004',
-      featured: true,
-    },
-    {
-      id: 'project-fullstack',
-      title: 'Full-Stack Projects',
-      category: 'Full-Stack Development',
-      affiliation: 'Production Web',
-      image: '/assets/projects/web-portal.png',
-      tags: ['React 19', 'Tailwind CSS', 'JavaScript', 'Vite', 'REST'],
-      github: 'https://github.com/Hari92004',
-      featured: false,
-    },
-    {
-      id: 'project-iot',
-      title: 'IoT & Embedded Projects',
-      category: 'IoT & Firmware',
-      affiliation: 'Hardware Engineering',
-      image: '/assets/projects/iot-esp32.png',
-      tags: ['ESP32', 'Arduino C++', 'MQTT', 'I2C/SPI', 'IoT'],
-      github: 'https://github.com/Hari92004',
-      featured: false,
-    },
-    {
-      id: 'project-robotics',
-      title: 'Robotics Projects',
-      category: 'Embedded & Robotics',
-      affiliation: 'Autonomous Robotics',
-      image: '/assets/projects/robotics.png',
-      tags: ['Raspberry Pi', 'C++', 'ESP32', 'Telemetry', 'Sensor Fusion'],
-      github: 'https://github.com/Hari92004',
-      featured: true,
-    }
+export default function ProjectsSection({ onOpenCategory, onOpenProject }) {
+  // Featured showcase on Home: AI Caption Generator -> Autonomous Driving -> DRDO Signal GUI -> Web Scraper
+  const aiml = projectCategories.find((c) => c.id === 'aiml');
+
+  const featuredProjects = [
+    { categoryId: aiml.id, categoryLabel: aiml.shortTitle, ...aiml.items[0] },
+    { categoryId: aiml.id, categoryLabel: aiml.shortTitle, ...aiml.items[1] },
+    { categoryId: aiml.id, categoryLabel: 'Signal Processing', ...aiml.items[2] },
+    { categoryId: aiml.id, categoryLabel: 'Automation', ...aiml.items[3] },
   ];
 
   return (
-    <section id="projects" className="py-24 bg-[#EAEAEA] text-[#14171A] relative scroll-mt-6 sm:scroll-mt-10">
-
+    <section
+      id="projects"
+      className="py-20 sm:py-24 bg-[#EAEAEA] text-[#14171A] relative scroll-mt-6 sm:scroll-mt-10"
+    >
       {/* Editorial Right Vertical Running Text Margin */}
       <div className="hidden xl:block absolute right-6 top-1/2 -translate-y-1/2 rotate-90 origin-right text-[11px] font-mono font-bold tracking-[0.28em] text-black/40 select-none">
         SELECTED WORKS &bull; 2026
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-14">
-          <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAA827] text-black text-xs font-mono font-bold uppercase tracking-wider mb-3 shadow-sm">
+        <div className="flex flex-col items-start mb-8 sm:mb-10">
+          <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAA827] text-black text-xs font-mono font-bold uppercase tracking-wider mb-4 shadow-sm">
             <span>PORTFOLIO WORK</span>
           </div>
 
@@ -67,57 +35,82 @@ export default function ProjectsSection() {
               &ldquo;
             </span>
             <h2 className="text-4xl sm:text-5xl poppins-black tracking-tight text-[#14171A]">
-              FEATURED PROJECTS<span className="text-[#EAA827]">.</span>
+              PROJECTS<span className="text-[#EAA827]">.</span>
             </h2>
           </div>
 
-          <p className="mt-3 text-black/70 max-w-2xl text-sm sm:text-base poppins-medium leading-relaxed">
-            Production-ready software and hardware architectures built across AI, web frameworks, and autonomous robotics.
+          <p className="mt-2.5 text-black/70 max-w-2xl text-sm sm:text-base poppins-medium leading-relaxed">
+            Production-ready software and hardware architectures built across AI/ML, embedded systems, full-stack web, and autonomous robotics.
           </p>
         </div>
 
-        {/* 2D Editorial Clean Cards Row (Calibrated Height, Single Line Layout, Scrollbar-Free Smooth Snap) */}
-        <div className="flex lg:grid lg:grid-cols-4 gap-5 sm:gap-6 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory scroll-smooth no-scrollbar [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {projects.map((project, idx) => (
+        {/* Horizontal Project List Rows (AI/ML -> Embedded -> Full-Stack -> Robotics) */}
+        <div className="space-y-3.5">
+          {featuredProjects.map((item) => (
             <div
-              key={idx}
-              id={project.id}
-              className="w-[280px] sm:w-[320px] lg:w-auto shrink-0 lg:shrink snap-center rounded-2xl sm:rounded-3xl bg-white border border-black/10 overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-mt-28"
+              key={`${item.categoryId}-${item.id}`}
+              onClick={() =>
+                onOpenProject
+                  ? onOpenProject(item.categoryId, item.id)
+                  : onOpenCategory && onOpenCategory(item.categoryId)
+              }
+              className="rounded-2xl p-3.5 sm:p-4 bg-white border border-black/10 shadow-sm hover:border-[#EAA827] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 group"
             >
-              <div>
-                {/* Visual Project Preview Image Banner (Slightly Increased Balanced Height) */}
-                <div className="relative w-full h-40 sm:h-44 bg-slate-100 overflow-hidden border-b border-black/10">
+              <div className="flex items-center gap-4 min-w-0 flex-1">
+                {/* Small Square Thumbnail */}
+                <div
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border border-black/10 shrink-0"
+                  style={{ backgroundColor: '#FFFFFF' }}
+                >
                   <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block"
+                    src={item.thumbnail}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     loading="eager"
                   />
-
-                  {/* GitHub Link Top Right */}
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 backdrop-blur-md border border-black/15 flex items-center justify-center text-[#14171A] hover:bg-[#EAA827] hover:border-[#EAA827] transition-all shadow-sm"
-                    aria-label="View on GitHub"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
                 </div>
 
-                {/* Clean Project Title (Comfortable Typography & Spacing) */}
-                <div className="p-4 sm:p-5">
-                  <h3 className="text-base sm:text-lg font-black font-display text-[#14171A] group-hover:text-[#d6961c] transition-colors leading-snug line-clamp-2">
-                    {project.title}
+                {/* Title & Subtitle */}
+                <div className="min-w-0">
+                  <h3 className="text-sm sm:text-base font-bold font-display text-[#14171A] group-hover:text-[#EAA827] transition-colors truncate">
+                    {item.title}
                   </h3>
+                  <p className="text-xs font-mono text-black/55 truncate mt-0.5">
+                    {item.categoryLabel} &bull; {item.subtitle}
+                  </p>
                 </div>
               </div>
 
+              {/* Details Pill Button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onOpenProject) {
+                    onOpenProject(item.categoryId, item.id);
+                  } else if (onOpenCategory) {
+                    onOpenCategory(item.categoryId);
+                  }
+                }}
+                className="px-4 py-1.5 rounded-full text-xs font-mono font-bold border border-black/15 dark:border-white/20 bg-black/[0.04] dark:bg-white/10 text-[#14171A] dark:text-white group-hover:bg-[#EAA827] group-hover:border-[#EAA827] group-hover:text-black transition-all shrink-0 cursor-pointer"
+              >
+                Details
+              </button>
             </div>
           ))}
         </div>
 
+        {/* Bottom "View All Projects ->" Action */}
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => onOpenCategory && onOpenCategory('aiml')}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold text-black/70 hover:text-[#EAA827] transition-colors cursor-pointer group"
+          >
+            <span>View All Projects</span>
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </button>
+        </div>
       </div>
     </section>
   );

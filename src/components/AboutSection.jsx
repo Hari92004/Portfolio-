@@ -156,10 +156,7 @@ export default function AboutSection() {
                 {educationList.map((item, idx) => (
                   <div
                     key={idx}
-                    className={`rounded-2xl p-4 sm:p-5 min-h-[250px] sm:min-h-[265px] flex flex-col justify-between transition-all duration-300 ${item.current
-                      ? 'bg-white border-2 border-black shadow-md hover:shadow-lg hover:-translate-y-1'
-                      : 'bg-white/90 border border-black/15 shadow-sm hover:shadow-md hover:border-black/30 hover:-translate-y-0.5'
-                      }`}
+                    className="rounded-2xl p-4 sm:p-5 min-h-[250px] sm:min-h-[265px] flex flex-col justify-between transition-all duration-300 bg-white/90 border border-black/15 shadow-sm hover:shadow-md hover:border-black/30 hover:-translate-y-0.5"
                   >
                     <div className="flex-1 flex flex-col">
                       {/* Top Row: College / School Logo + Status */}

@@ -11,12 +11,29 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import SectionDivider from './components/SectionDivider';
 import LegalPage from './components/LegalPage';
+import ProjectsPage from './components/ProjectsPage';
+
+function parseProjectPath(path) {
+  if (!path.startsWith('/projects')) return { categoryId: 'aiml', projectId: null };
+  const parts = path.replace(/^\/projects\/?/, '').split('/').filter(Boolean);
+  return {
+    categoryId: parts[0] || 'aiml',
+    projectId: parts[1] || null,
+  };
+}
 
 export default function App() {
   const [hasEntered, setHasEntered] = useState(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname;
-      if (path.startsWith('/legal') || path.startsWith('/privacy') || path.startsWith('/terms')) return true;
+      if (
+        path.startsWith('/legal') ||
+        path.startsWith('/privacy') ||
+        path.startsWith('/terms') ||
+        path.startsWith('/projects')
+      ) {
+        return true;
+      }
     }
     return false;
   });
@@ -25,8 +42,16 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname;
       if (path.startsWith('/legal') || path.startsWith('/privacy') || path.startsWith('/terms')) return 'legal';
+      if (path.startsWith('/projects')) return 'projects';
     }
     return 'home';
+  });
+
+  const [projectRoute, setProjectRoute] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return parseProjectPath(window.location.pathname);
+    }
+    return { categoryId: 'aiml', projectId: null };
   });
 
   const [legalTab, setLegalTab] = useState(() => {
@@ -58,6 +83,9 @@ export default function App() {
         else if (path.includes('agreement')) setLegalTab('agreement');
         else if (path.includes('refund')) setLegalTab('refund');
         else setLegalTab('terms');
+      } else if (path.startsWith('/projects')) {
+        setProjectRoute(parseProjectPath(path));
+        setCurrentView('projects');
       } else {
         setCurrentView('home');
       }
@@ -89,6 +117,22 @@ export default function App() {
   const navigateToHome = () => {
     setCurrentView('home');
     window.history.pushState(null, '', '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToProjectCategory = (categoryId) => {
+    setHasEntered(true);
+    setProjectRoute({ categoryId, projectId: null });
+    setCurrentView('projects');
+    window.history.pushState(null, '', `/projects/${categoryId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToProjectDetail = (categoryId, projectId) => {
+    setHasEntered(true);
+    setProjectRoute({ categoryId, projectId });
+    setCurrentView('projects');
+    window.history.pushState(null, '', `/projects/${categoryId}/${projectId}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -199,6 +243,16 @@ export default function App() {
             initialTab={legalTab}
             isDarkMode={isDarkMode}
           />
+        ) : currentView === 'projects' ? (
+          <ProjectsPage
+            categoryId={projectRoute.categoryId}
+            projectId={projectRoute.projectId}
+            isDarkMode={isDarkMode}
+            onBackToHome={navigateToHome}
+            onSelectCategory={navigateToProjectCategory}
+            onSelectProject={navigateToProjectDetail}
+            onNavigateLegal={navigateToLegal}
+          />
         ) : (
           <>
             <main>
@@ -212,7 +266,10 @@ export default function App() {
               <SectionDivider />
               <SkillsSection />
               <SectionDivider />
-              <ProjectsSection />
+              <ProjectsSection
+                onOpenCategory={navigateToProjectCategory}
+                onOpenProject={navigateToProjectDetail}
+              />
               <SectionDivider />
               <ContactSection />
             </main>

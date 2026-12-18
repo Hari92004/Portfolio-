@@ -133,7 +133,7 @@ export default function ExperienceSection() {
         </div>
 
         {/* ================= PHONE / MOBILE VIEW: INTERACTIVE TAP-TO-EXPAND LIST ================= */}
-        <div className="block md:hidden rounded-2xl bg-white border-2 border-black shadow-md divide-y divide-black/10 overflow-hidden mb-6">
+        <div className="block md:hidden rounded-2xl bg-white/90 border border-black/15 shadow-sm divide-y divide-black/10 overflow-hidden mb-6">
           {experiences.map((item) => (
             <div
               key={item.id}
@@ -183,7 +183,7 @@ export default function ExperienceSection() {
             <div
               key={item.id}
               onClick={() => setSelectedExp(item)}
-              className="rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer group bg-white border-2 border-black shadow-md hover:shadow-xl hover:-translate-y-1"
+              className="rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer group bg-white/90 border border-black/15 shadow-sm hover:shadow-md hover:border-black/30 hover:-translate-y-0.5"
             >
               <div>
                 {/* Top Row: Organization Logo + Company Name & Domain (Moved next to Logo as annotated) */}
