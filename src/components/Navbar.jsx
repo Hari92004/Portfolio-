@@ -14,7 +14,7 @@ import {
   FolderGit2 
 } from 'lucide-react';
 
-export default function Navbar({ onShowLanding, isDarkMode, onToggleTheme, onNavigateSection }) {
+export default function Navbar({ onShowLanding, isDarkMode, onToggleTheme, onNavigateSection, onNavigateServices, onNavigateBlog }) {
   const [isWorksOpen, setIsWorksOpen] = useState(false);
   const desktopWorksRef = useRef(null);
   const mobileWorksRef = useRef(null);
@@ -228,10 +228,10 @@ export default function Navbar({ onShowLanding, isDarkMode, onToggleTheme, onNav
             )}
           </div>
 
-          {/* Services (Standalone Button, No Page Route) */}
+          {/* Services Route */}
           <button
             type="button"
-            onClick={(e) => e.preventDefault()}
+            onClick={() => onNavigateServices && onNavigateServices()}
             className={`px-3.5 py-1.5 text-xs font-mono font-bold hover:bg-[#EAA827] hover:text-black transition-all rounded-full cursor-pointer whitespace-nowrap ${
               isDarkMode ? 'text-white' : 'text-[#14171A]'
             }`}
@@ -239,25 +239,14 @@ export default function Navbar({ onShowLanding, isDarkMode, onToggleTheme, onNav
             SERVICES
           </button>
 
-          {/* Blog (Standalone Button, No Page Route) */}
+          {/* Blog Route */}
           <button
             type="button"
-            onClick={(e) => e.preventDefault()}
+            onClick={() => onNavigateBlog && onNavigateBlog()}
             className={`px-3.5 py-1.5 text-xs font-mono font-bold hover:bg-[#EAA827] hover:text-black transition-all rounded-full cursor-pointer whitespace-nowrap ${isDarkMode ? 'text-white' : 'text-[#14171A]'
               }`}
           >
             BLOG
-          </button>
-
-          {/* Resume (Standalone Button, No Page Route) */}
-          <button
-            type="button"
-            onClick={(e) => e.preventDefault()}
-            className={`px-3.5 py-1.5 text-xs font-mono font-bold hover:bg-[#EAA827] hover:text-black transition-all rounded-full cursor-pointer whitespace-nowrap ${
-              isDarkMode ? 'text-white' : 'text-[#14171A]'
-            }`}
-          >
-            RESUME
           </button>
 
           {/* Vertical Separator */}
@@ -358,11 +347,11 @@ export default function Navbar({ onShowLanding, isDarkMode, onToggleTheme, onNav
             )}
           </div>
 
-          {/* Services (No Page Route) */}
+          {/* Services Route */}
           <button
             type="button"
             title="Services"
-            onClick={(e) => e.preventDefault()}
+            onClick={() => onNavigateServices && onNavigateServices()}
             className={`p-2 rounded-full transition-all cursor-pointer ${
               isDarkMode ? 'text-white/80 hover:bg-[#EAA827] hover:text-black' : 'text-[#14171A]/80 hover:bg-[#EAA827] hover:text-black'
             }`}
@@ -370,28 +359,16 @@ export default function Navbar({ onShowLanding, isDarkMode, onToggleTheme, onNav
             <Layers className="w-4 h-4" />
           </button>
 
-          {/* Blog (No Page Route) */}
+          {/* Blog Route */}
           <button
             type="button"
             title="Blog"
-            onClick={(e) => e.preventDefault()}
+            onClick={() => onNavigateBlog && onNavigateBlog()}
             className={`p-2 rounded-full transition-all cursor-pointer ${
               isDarkMode ? 'text-white/80 hover:bg-[#EAA827] hover:text-black' : 'text-[#14171A]/80 hover:bg-[#EAA827] hover:text-black'
             }`}
           >
             <BookOpen className="w-4 h-4" />
-          </button>
-
-          {/* Resume (No Page Route) */}
-          <button
-            type="button"
-            title="Resume"
-            onClick={(e) => e.preventDefault()}
-            className={`p-2 rounded-full transition-all cursor-pointer ${
-              isDarkMode ? 'text-white/80 hover:bg-[#EAA827] hover:text-black' : 'text-[#14171A]/80 hover:bg-[#EAA827] hover:text-black'
-            }`}
-          >
-            <FileText className="w-4 h-4" />
           </button>
 
           {/* Vertical Separator */}

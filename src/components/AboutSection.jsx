@@ -1,7 +1,60 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Globe, ExternalLink, QrCode, GraduationCap, Calendar } from 'lucide-react';
+import BlurReveal from './BlurReveal';
+import LetterPopText from './LetterPopText';
 
 export default function AboutSection() {
+  const charRef = useRef(null);
+  const [charMotion, setCharMotion] = useState({ p: 0, dir: 0 });
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let rafId = null;
+    const updateScroll = () => {
+      const el = charRef.current;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const enterStart = vh * 0.95;
+        const enterEnd = vh * 0.45;
+        const exitStart = vh * 0.1;
+        const exitEnd = -rect.height * 0.85;
+
+        if (rect.top > enterEnd) {
+          const p = Math.min(Math.max((rect.top - enterEnd) / (enterStart - enterEnd), 0), 1);
+          setCharMotion({ p, dir: 1 });
+        } else if (rect.top < exitStart) {
+          const p = Math.min(Math.max((exitStart - rect.top) / (exitStart - exitEnd), 0), 1);
+          setCharMotion({ p, dir: -1 });
+        } else {
+          setCharMotion({ p: 0, dir: 0 });
+        }
+      }
+      rafId = null;
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
   const educationList = [
     {
       degree: 'B.Tech in CSE',
@@ -67,17 +120,38 @@ export default function AboutSection() {
           <div className="md:col-span-5 flex flex-col items-center sm:items-start space-y-4 sm:space-y-5 order-2 md:order-1">
 
             {/* Visual Character Container (Enlarged slightly as annotated) */}
-            <div className="hidden md:flex relative w-full max-w-[335px] aspect-[4/4.5] items-end justify-center">
+            <div ref={charRef} className="hidden md:flex relative w-full max-w-[335px] aspect-[4/4.5] items-end justify-center">
               {/* Solid Yellow Rounded Arch (Bleeds/anchored) */}
-              <div className="absolute inset-x-2 bottom-0 top-6 rounded-t-full rounded-b-none bg-[#EAA827] shadow-sm pointer-events-none" />
+              <div
+                style={{
+                  transform: `translateY(${charMotion.dir * charMotion.p * 30}px) scale(${1 - charMotion.p * 0.05})`,
+                  filter: `blur(${charMotion.p * 4}px)`,
+                  opacity: 1 - charMotion.p * 0.75,
+                  transition: 'transform 120ms ease-out, filter 120ms ease-out, opacity 120ms ease-out',
+                }}
+                className="absolute inset-x-2 bottom-0 top-6 rounded-t-full rounded-b-none bg-[#EAA827] shadow-sm pointer-events-none"
+              />
 
               {/* Thin Geometric Ring */}
-              <div className="absolute top-0 left-2 w-52 h-52 rounded-full border-[1.5px] border-black/25 pointer-events-none" />
+              <div
+                style={{
+                  transform: `translateY(${charMotion.dir * charMotion.p * 18}px) scale(${1 - charMotion.p * 0.04})`,
+                  opacity: 1 - charMotion.p * 0.7,
+                  transition: 'transform 120ms ease-out, opacity 120ms ease-out',
+                }}
+                className="absolute top-0 left-2 w-52 h-52 rounded-full border-[1.5px] border-black/25 pointer-events-none"
+              />
 
               {/* Character Cutout */}
               <img
                 src="/about-character-cutout.png"
                 alt="Hari Pangi About"
+                style={{
+                  transform: `translateY(${charMotion.dir * charMotion.p * 46}px) scale(${1 - charMotion.p * 0.06})`,
+                  filter: `blur(${charMotion.p * 5}px)`,
+                  opacity: 1 - charMotion.p * 0.8,
+                  transition: 'transform 120ms ease-out, filter 120ms ease-out, opacity 120ms ease-out',
+                }}
                 className="relative z-10 w-full h-auto max-h-full object-contain filter drop-shadow-sm select-none"
                 loading="lazy"
               />
@@ -117,27 +191,29 @@ export default function AboutSection() {
           <div className="md:col-span-7 flex flex-col justify-start order-1 md:order-2">
 
             {/* " HELLO . Headline in Roboto Condensed */}
-            <div className="mb-3">
-              <span className="text-3xl sm:text-4xl font-serif font-black text-[#EAA827] leading-none select-none inline-block mr-1">
-                &ldquo;
-              </span>
-              <h2
-                style={{ fontFamily: '"Roboto Condensed", sans-serif', fontWeight: 900 }}
-                className="text-4xl sm:text-5xl lg:text-6xl roboto-condensed-black tracking-tight text-[#14171A] inline-block"
-              >
-                HELLO<span className="text-[#EAA827]">.</span>
-              </h2>
-            </div>
+            <BlurReveal>
+              <div className="mb-3">
+                <span className="text-3xl sm:text-4xl font-serif font-black text-[#EAA827] leading-none select-none inline-block mr-1">
+                  &ldquo;
+                </span>
+                <h2
+                  style={{ fontFamily: '"Roboto Condensed", sans-serif', fontWeight: 900 }}
+                  className="text-4xl sm:text-5xl lg:text-6xl roboto-condensed-black tracking-tight text-[#14171A] inline-block"
+                >
+                  <LetterPopText text="HELLO" /><span className="text-[#EAA827]">.</span>
+                </h2>
+              </div>
 
-            {/* Bio Paragraphs */}
-            <div className="space-y-2.5 text-sm sm:text-base poppins-medium text-black/80 leading-relaxed mb-6 max-w-xl">
-              <p>
-                I'm <strong className="text-black poppins-bold">Hari Pangi</strong>, a Computer Science &amp; Engineering undergraduate specializing in scalable full-stack web applications, machine learning architectures, and autonomous embedded robotics.
-              </p>
-              <p className="text-black/70 text-xs sm:text-sm poppins-light">
-                I specialize in designing autonomous navigation, telemetry, and control systems. For me, engineering is all about connecting clean algorithms with impactful real-world software and autonomous machines.
-              </p>
-            </div>
+              {/* Bio Paragraphs */}
+              <div className="space-y-2.5 text-sm sm:text-base poppins-medium text-black/80 leading-relaxed mb-6 max-w-xl">
+                <p>
+                  I'm <strong className="text-black poppins-bold">Hari Pangi</strong>, a Computer Science &amp; Engineering undergraduate specializing in scalable full-stack web applications, machine learning architectures, and autonomous embedded robotics.
+                </p>
+                <p className="text-black/70 text-xs sm:text-sm poppins-light">
+                  I specialize in designing autonomous navigation, telemetry, and control systems. For me, engineering is all about connecting clean algorithms with impactful real-world software and autonomous machines.
+                </p>
+              </div>
+            </BlurReveal>
 
             {/* Education Detail Grid (Replaces old Working Experience & Duplicate Software Skills) */}
             <div id="education" className="pt-4 sm:pt-5 border-t border-black/10 scroll-mt-24">
@@ -154,10 +230,10 @@ export default function AboutSection() {
               {/* 3-Card Grid for Desktop / Stacked for Mobile */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
                 {educationList.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-2xl p-4 sm:p-5 min-h-[250px] sm:min-h-[265px] flex flex-col justify-between transition-all duration-300 bg-white/90 border border-black/15 shadow-sm hover:shadow-md hover:border-black/30 hover:-translate-y-0.5"
-                  >
+                  <BlurReveal key={idx} delay={idx * 90} className="h-full">
+                    <div
+                      className="h-full rounded-2xl p-4 sm:p-5 min-h-[250px] sm:min-h-[265px] flex flex-col justify-between transition-all duration-300 ease-out bg-white/90 border border-black/15 shadow-sm hover:shadow-lg hover:border-black hover:-translate-y-1 hover:scale-[1.03]"
+                    >
                     <div className="flex-1 flex flex-col">
                       {/* Top Row: College / School Logo + Status */}
                       <div className="flex items-center justify-between gap-2 mb-3">
@@ -207,6 +283,7 @@ export default function AboutSection() {
                     </div>
 
                   </div>
+                  </BlurReveal>
                 ))}
               </div>
             </div>

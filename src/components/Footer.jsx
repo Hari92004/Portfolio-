@@ -3,8 +3,18 @@ import { ArrowUp, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from './SocialIcons';
 import HariLedMatrix from './HariLedMatrix';
 
-export default function Footer({ onNavigateLegal }) {
+export default function Footer({ onNavigateLegal, onNavigateBlog }) {
   const [currentTime, setCurrentTime] = useState('');
+
+  const handleBlogClick = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (onNavigateBlog) {
+      onNavigateBlog();
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('navigate-blog'));
+      window.history.pushState(null, '', '/blog');
+    }
+  };
 
   const handleLegalClick = (e, tab) => {
     if (e && e.preventDefault) e.preventDefault();
@@ -139,23 +149,13 @@ export default function Footer({ onNavigateLegal }) {
             </h4>
             <ul className="space-y-2.5 text-xs font-mono font-medium text-black/65">
               <li>
-                <span className="hover:text-[#EAA827] cursor-pointer transition-colors">
-                  Blog
-                </span>
-              </li>
-              <li>
-                <span className="hover:text-[#EAA827] cursor-pointer transition-colors">
-                  Templates
-                </span>
-              </li>
-              <li>
-                <a
-                  href="#education"
-                  onClick={(e) => scrollToSection(e, 'education')}
-                  className="hover:text-[#EAA827] transition-colors"
+                <button
+                  type="button"
+                  onClick={handleBlogClick}
+                  className="hover:text-[#EAA827] cursor-pointer transition-colors text-left"
                 >
-                  Resume
-                </a>
+                  Blog
+                </button>
               </li>
             </ul>
           </div>

@@ -25,6 +25,38 @@ export default function HeroSection({ hasEntered = true }) {
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [isFlipping, setIsFlipping] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let rafId = null;
+    const updateScroll = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const progress = Math.min(Math.max(y / 480, 0), 1);
+      setScrollProgress(progress);
+      rafId = null;
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   useEffect(() => {
     if (hasEntered && !hasPlayedProfileFlip) {
@@ -142,11 +174,11 @@ export default function HeroSection({ hasEntered = true }) {
                 {/* 6. Education & Location Details */}
                 <div className="mt-3.5 space-y-1.5 text-xs text-black/70 font-mono">
                   <p className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EAA827]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EAA827] shrink-0" />
                     <span>B.Tech Computer Science &amp; Engineering</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black/40" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EAA827]/70 shrink-0" />
                     <span>India &bull; Remote &amp; Onsite</span>
                   </p>
                 </div>
@@ -275,18 +307,6 @@ export default function HeroSection({ hasEntered = true }) {
               </span>
             </div>
 
-            {/* Micro Tags (Reference Arrow Style) */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-5 text-xs font-mono font-bold text-[#14171A]">
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/15 shadow-sm">
-                <span className="w-4 h-4 rounded-full bg-[#EAA827] text-black flex items-center justify-center text-[10px] font-bold">&gt;</span>
-                <span>Autonomous Robotics</span>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/15 shadow-sm">
-                <span className="w-4 h-4 rounded-full bg-[#EAA827] text-black flex items-center justify-center text-[10px] font-bold">&gt;</span>
-                <span>B.Tech CSE</span>
-              </div>
-            </div>
-
             {/* Call to Actions (Reference Yellow & White Buttons) */}
             <div className="flex flex-wrap items-center gap-3.5 mb-5">
               <a
@@ -362,14 +382,37 @@ export default function HeroSection({ hasEntered = true }) {
           <div className="md:col-span-5 flex justify-center md:justify-end">
             <div className="relative w-64 sm:w-72 md:w-80 lg:w-96 h-[380px] sm:h-[420px] md:h-[450px] lg:h-[480px] flex items-center justify-center">
 
-              {/* 1. Thin Geometric Outline Ring (Signature Reference Element) - KEEP STATIC */}
-              <div className="absolute top-6 sm:top-8 left-0 w-56 sm:w-64 md:w-72 h-56 sm:h-64 md:h-72 rounded-full border-[1.5px] border-black/35 pointer-events-none" />
+              {/* 1. Thin Geometric Outline Ring (Signature Reference Element) */}
+              <div
+                style={{
+                  transform: `translateY(${scrollProgress * -22}px) scale(${1 - scrollProgress * 0.04})`,
+                  opacity: 1 - scrollProgress * 0.7,
+                  transition: 'transform 120ms ease-out, opacity 120ms ease-out',
+                }}
+                className="absolute top-6 sm:top-8 left-0 w-56 sm:w-64 md:w-72 h-56 sm:h-64 md:h-72 rounded-full border-[1.5px] border-black/35 pointer-events-none"
+              />
 
-              {/* 2. Solid Mustard-Yellow Rounded Arch Shape (Behind Character - Flat Baseline Cutoff) - KEEP STATIC */}
-              <div className="absolute right-2 sm:right-4 md:right-6 lg:right-8 bottom-0 w-56 sm:w-64 md:w-72 lg:w-80 h-72 sm:h-80 md:h-[350px] lg:h-[385px] rounded-t-full rounded-b-none bg-[#EAA827] shadow-md pointer-events-none transition-all" />
+              {/* 2. Solid Mustard-Yellow Rounded Arch Shape (Behind Character - Flat Baseline Cutoff) */}
+              <div
+                style={{
+                  transform: `translateY(${scrollProgress * -36}px) scale(${1 - scrollProgress * 0.05})`,
+                  filter: `blur(${scrollProgress * 4}px)`,
+                  opacity: 1 - scrollProgress * 0.75,
+                  transition: 'transform 120ms ease-out, filter 120ms ease-out, opacity 120ms ease-out',
+                }}
+                className="absolute right-2 sm:right-4 md:right-6 lg:right-8 bottom-0 w-56 sm:w-64 md:w-72 lg:w-80 h-72 sm:h-80 md:h-[350px] lg:h-[385px] rounded-t-full rounded-b-none bg-[#EAA827] shadow-md pointer-events-none"
+              />
 
-              {/* 3. The 2D Manga/Anime Character Cutout - ANIMATE WHEN LOAD */}
-              <div className="relative z-10 w-full h-full flex items-end justify-center">
+              {/* 3. The 2D Manga/Anime Character Cutout */}
+              <div
+                style={{
+                  transform: `translateY(${scrollProgress * -56}px) scale(${1 - scrollProgress * 0.06})`,
+                  filter: `blur(${scrollProgress * 5}px)`,
+                  opacity: 1 - scrollProgress * 0.8,
+                  transition: 'transform 120ms ease-out, filter 120ms ease-out, opacity 120ms ease-out',
+                }}
+                className="relative z-10 w-full h-full flex items-end justify-center"
+              >
                 <img
                   src="/hari-2d-cutout.png"
                   alt="Hari Pangi 2D Character"

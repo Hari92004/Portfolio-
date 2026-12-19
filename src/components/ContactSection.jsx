@@ -1,5 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import BlurReveal from './BlurReveal';
+import LetterPopText from './LetterPopText';
 
 export default function ContactSection() {
   return (
@@ -23,52 +25,54 @@ export default function ContactSection() {
 
         {/* Card Box matching the screenshot reference */}
         <div className="rounded-2xl sm:rounded-3xl bg-white border border-black/15 shadow-sm p-6 sm:p-10 lg:p-12 transition-all">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl poppins-black tracking-tight text-[#14171A] mb-6">
-            Contact<span className="text-[#EAA827]">.</span>
-          </h2>
+          <BlurReveal>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl poppins-black tracking-tight text-[#14171A] mb-6">
+              <LetterPopText text="Contact" /><span className="text-[#EAA827]">.</span>
+            </h2>
 
-          <div className="space-y-4 max-w-4xl text-sm sm:text-base poppins-medium text-black/75 leading-relaxed">
-            <p>
-              I&rsquo;m always open to discussing new opportunities, freelance projects, architectural consultations, or just exchanging thoughts about modern software engineering and emerging technologies.
-            </p>
-            <p>
-              Feel free to reach out directly at{' '}
-              <a 
-                href="mailto:haripangi335@gmail.com" 
-                className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
-              >
-                haripangi335@gmail.com
-              </a>{' '}
-              or connect with me on{' '}
-              <a 
-                href="https://www.linkedin.com/in/hari-pangi-2b46aa307/" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
-              >
-                LinkedIn
-              </a>
-              ,{' '}
-              <a 
-                href="https://x.com/335_is?t=Ri-3hKx2EMvo9-X_VchYKA&s=09" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
-              >
-                Twitter
-              </a>
-              , or{' '}
-              <a 
-                href="https://github.com/Hari92004" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
-              >
-                GitHub
-              </a>
-              . Whether you have an idea to build, a challenge to solve, or want to schedule a quick 1-on-1 meet, I&rsquo;ll get back to you as soon as possible.
-            </p>
-          </div>
+            <div className="space-y-4 max-w-4xl text-sm sm:text-base poppins-medium text-black/75 leading-relaxed">
+              <p>
+                I&rsquo;m always open to discussing new opportunities, freelance projects, architectural consultations, or just exchanging thoughts about modern software engineering and emerging technologies.
+              </p>
+              <p>
+                Feel free to reach out directly at{' '}
+                <a 
+                  href="mailto:haripangi335@gmail.com" 
+                  className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
+                >
+                  haripangi335@gmail.com
+                </a>{' '}
+                or connect with me on{' '}
+                <a 
+                  href="https://www.linkedin.com/in/hari-pangi-2b46aa307/" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
+                >
+                  LinkedIn
+                </a>
+                ,{' '}
+                <a 
+                  href="https://x.com/335_is?t=Ri-3hKx2EMvo9-X_VchYKA&s=09" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
+                >
+                  Twitter
+                </a>
+                , or{' '}
+                <a 
+                  href="https://github.com/Hari92004" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="underline underline-offset-4 decoration-[#EAA827] decoration-2 font-bold text-[#14171A] hover:text-[#EAA827] transition-colors"
+                >
+                  GitHub
+                </a>
+                . Whether you have an idea to build, a challenge to solve, or want to schedule a quick 1-on-1 meet, I&rsquo;ll get back to you as soon as possible.
+              </p>
+            </div>
+          </BlurReveal>
 
           {/* Action Button on bottom-right */}
           <div className="mt-8 sm:mt-10 flex justify-end">

@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { projectCategories } from '../data/projectsData';
+import BlurReveal from './BlurReveal';
+import LetterPopText from './LetterPopText';
 
 export default function ProjectsSection({ onOpenCategory, onOpenProject }) {
   // Featured showcase on Home: AI Caption Generator -> Autonomous Driving -> DRDO Signal GUI -> Web Scraper
@@ -25,37 +27,39 @@ export default function ProjectsSection({ onOpenCategory, onOpenProject }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-8 sm:mb-10">
-          <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAA827] text-black text-xs font-mono font-bold uppercase tracking-wider mb-4 shadow-sm">
-            <span>PORTFOLIO WORK</span>
-          </div>
+        <BlurReveal>
+          <div className="flex flex-col items-start mb-8 sm:mb-10">
+            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAA827] text-black text-xs font-mono font-bold uppercase tracking-wider mb-4 shadow-sm">
+              <span>PORTFOLIO WORK</span>
+            </div>
 
-          <div className="flex items-center gap-3">
-            <span className="text-4xl sm:text-5xl font-serif font-black text-[#EAA827] leading-none select-none">
-              &ldquo;
-            </span>
-            <h2 className="text-4xl sm:text-5xl poppins-black tracking-tight text-[#14171A]">
-              PROJECTS<span className="text-[#EAA827]">.</span>
-            </h2>
-          </div>
+            <div className="flex items-center gap-3">
+              <span className="text-4xl sm:text-5xl font-serif font-black text-[#EAA827] leading-none select-none">
+                &ldquo;
+              </span>
+              <h2 className="text-4xl sm:text-5xl poppins-black tracking-tight text-[#14171A]">
+                <LetterPopText text="PROJECTS" /><span className="text-[#EAA827]">.</span>
+              </h2>
+            </div>
 
-          <p className="mt-2.5 text-black/70 max-w-2xl text-sm sm:text-base poppins-medium leading-relaxed">
-            Production-ready software and hardware architectures built across AI/ML, embedded systems, full-stack web, and autonomous robotics.
-          </p>
-        </div>
+            <p className="mt-2.5 text-black/70 max-w-2xl text-sm sm:text-base poppins-medium leading-relaxed">
+              Production-ready software and hardware architectures built across AI/ML, embedded systems, full-stack web, and autonomous robotics.
+            </p>
+          </div>
+        </BlurReveal>
 
         {/* Horizontal Project List Rows (AI/ML -> Embedded -> Full-Stack -> Robotics) */}
         <div className="space-y-3.5">
-          {featuredProjects.map((item) => (
-            <div
-              key={`${item.categoryId}-${item.id}`}
-              onClick={() =>
-                onOpenProject
-                  ? onOpenProject(item.categoryId, item.id)
-                  : onOpenCategory && onOpenCategory(item.categoryId)
-              }
-              className="rounded-2xl p-3.5 sm:p-4 bg-white border border-black/10 shadow-sm hover:border-[#EAA827] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 group"
-            >
+          {featuredProjects.map((item, idx) => (
+            <BlurReveal key={`${item.categoryId}-${item.id}`} delay={idx * 90}>
+              <div
+                onClick={() =>
+                  onOpenProject
+                    ? onOpenProject(item.categoryId, item.id)
+                    : onOpenCategory && onOpenCategory(item.categoryId)
+                }
+                className="rounded-2xl p-3.5 sm:p-4 bg-white border border-black/10 shadow-sm hover:border-black hover:shadow-md hover:-translate-y-0.5 hover:scale-[1.015] transition-all duration-300 ease-out cursor-pointer flex items-center justify-between gap-4 group"
+              >
               <div className="flex items-center gap-4 min-w-0 flex-1">
                 {/* Small Square Thumbnail */}
                 <div
@@ -97,6 +101,7 @@ export default function ProjectsSection({ onOpenCategory, onOpenProject }) {
                 Details
               </button>
             </div>
+            </BlurReveal>
           ))}
         </div>
 

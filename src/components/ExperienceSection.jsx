@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Briefcase, Calendar, MapPin, X, ChevronRight, Layers, Cpu, ArrowUpRight, Clock, Building2, Terminal } from 'lucide-react';
+import BlurReveal from './BlurReveal';
+import LetterPopText from './LetterPopText';
 
 export default function ExperienceSection() {
   const [selectedExp, setSelectedExp] = useState(null);
@@ -116,30 +118,32 @@ export default function ExperienceSection() {
         </div>
 
         {/* Section Headline */}
-        <div className="mb-8 sm:mb-12">
-          <span className="text-3xl sm:text-4xl font-serif font-black text-[#EAA827] leading-none select-none inline-block mr-1">
-            &ldquo;
-          </span>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl poppins-black tracking-tight text-[#14171A] inline-block">
-            WORK{' '}
-            <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl bg-[#EAA827] text-black text-xl sm:text-3xl lg:text-4xl poppins-black inline-block align-middle shadow-sm mx-1">
-              EXPERIENCE
+        <BlurReveal>
+          <div className="mb-8 sm:mb-12">
+            <span className="text-3xl sm:text-4xl font-serif font-black text-[#EAA827] leading-none select-none inline-block mr-1">
+              &ldquo;
             </span>
-            <span className="text-[#EAA827]">.</span>
-          </h2>
-          <p className="mt-2.5 text-xs sm:text-sm font-sans font-medium text-black/70 max-w-2xl leading-relaxed">
-            Engineering internships spanning signal processing, deep learning vision models, and embedded IoT architectures. Click any card to inspect full project details.
-          </p>
-        </div>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl poppins-black tracking-tight text-[#14171A] inline-block">
+              <LetterPopText text="WORK" />{' '}
+              <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl bg-[#EAA827] text-black text-xl sm:text-3xl lg:text-4xl poppins-black inline-block align-middle shadow-sm mx-1">
+                <LetterPopText text="EXPERIENCE" baseDelay={120} />
+              </span>
+              <span className="text-[#EAA827]">.</span>
+            </h2>
+            <p className="mt-2.5 text-xs sm:text-sm font-sans font-medium text-black/70 max-w-2xl leading-relaxed">
+              Engineering internships spanning signal processing, deep learning vision models, and embedded IoT architectures. Click any card to inspect full project details.
+            </p>
+          </div>
+        </BlurReveal>
 
         {/* ================= PHONE / MOBILE VIEW: INTERACTIVE TAP-TO-EXPAND LIST ================= */}
         <div className="block md:hidden rounded-2xl bg-white/90 border border-black/15 shadow-sm divide-y divide-black/10 overflow-hidden mb-6">
-          {experiences.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setSelectedExp(item)}
-              className="p-4 flex flex-col gap-2.5 cursor-pointer active:bg-slate-50 transition-colors"
-            >
+          {experiences.map((item, idx) => (
+            <BlurReveal key={item.id} delay={idx * 70}>
+              <div
+                onClick={() => setSelectedExp(item)}
+                className="p-4 flex flex-col gap-2.5 cursor-pointer active:bg-slate-50 transition-colors"
+              >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div className="w-9 h-9 rounded-lg bg-slate-50 border border-black/10 p-1 flex items-center justify-center shrink-0 overflow-hidden">
@@ -174,17 +178,18 @@ export default function ExperienceSection() {
                 </span>
               </div>
             </div>
+            </BlurReveal>
           ))}
         </div>
 
         {/* ================= DESKTOP VIEW: 3-CARD EDITORIAL GRID (CLICKABLE) ================= */}
         <div className="hidden md:grid md:grid-cols-3 gap-6">
-          {experiences.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setSelectedExp(item)}
-              className="rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer group bg-white/90 border border-black/15 shadow-sm hover:shadow-md hover:border-black/30 hover:-translate-y-0.5"
-            >
+          {experiences.map((item, idx) => (
+            <BlurReveal key={item.id} delay={idx * 90} className="h-full">
+              <div
+                onClick={() => setSelectedExp(item)}
+                className="h-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ease-out cursor-pointer group bg-white/90 border border-black/15 shadow-sm hover:shadow-lg hover:border-black hover:-translate-y-1 hover:scale-[1.03]"
+              >
               <div>
                 {/* Top Row: Organization Logo + Company Name & Domain (Moved next to Logo as annotated) */}
                 <div className="flex items-center gap-3 mb-4">
@@ -239,6 +244,7 @@ export default function ExperienceSection() {
               </div>
 
             </div>
+            </BlurReveal>
           ))}
         </div>
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import LandingPage from './components/LandingPage';
+import CartoonLabIntro from './components/CartoonLabIntro';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -12,6 +13,8 @@ import Footer from './components/Footer';
 import SectionDivider from './components/SectionDivider';
 import LegalPage from './components/LegalPage';
 import ProjectsPage from './components/ProjectsPage';
+import ServicesPage from './components/ServicesPage';
+import BlogPage from './components/BlogPage';
 
 function parseProjectPath(path) {
   if (!path.startsWith('/projects')) return { categoryId: 'aiml', projectId: null };
@@ -30,7 +33,9 @@ export default function App() {
         path.startsWith('/legal') ||
         path.startsWith('/privacy') ||
         path.startsWith('/terms') ||
-        path.startsWith('/projects')
+        path.startsWith('/projects') ||
+        path.startsWith('/services') ||
+        path.startsWith('/blog')
       ) {
         return true;
       }
@@ -43,6 +48,8 @@ export default function App() {
       const path = window.location.pathname;
       if (path.startsWith('/legal') || path.startsWith('/privacy') || path.startsWith('/terms')) return 'legal';
       if (path.startsWith('/projects')) return 'projects';
+      if (path.startsWith('/services')) return 'services';
+      if (path.startsWith('/blog')) return 'blog';
     }
     return 'home';
   });
@@ -63,6 +70,30 @@ export default function App() {
     }
     return 'terms';
   });
+
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.matchMedia('(min-width: 768px)').matches;
+    }
+    return true;
+  });
+  const [introBlurReveal, setIntroBlurReveal] = useState(false);
+
+  const handleIntroComplete = () => {
+    setHasEntered(true);
+    setIntroBlurReveal(true);
+    setTimeout(() => {
+      setIntroBlurReveal(false);
+    }, 750);
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -86,6 +117,10 @@ export default function App() {
       } else if (path.startsWith('/projects')) {
         setProjectRoute(parseProjectPath(path));
         setCurrentView('projects');
+      } else if (path.startsWith('/services')) {
+        setCurrentView('services');
+      } else if (path.startsWith('/blog')) {
+        setCurrentView('blog');
       } else {
         setCurrentView('home');
       }
@@ -98,11 +133,19 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    const handleNavigateBlog = () => {
+      setHasEntered(true);
+      setCurrentView('blog');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('navigate-legal', handleNavigateLegal);
+    window.addEventListener('navigate-blog', handleNavigateBlog);
     return () => {
       window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('navigate-legal', handleNavigateLegal);
+      window.removeEventListener('navigate-blog', handleNavigateBlog);
     };
   }, []);
 
@@ -133,6 +176,20 @@ export default function App() {
     setProjectRoute({ categoryId, projectId });
     setCurrentView('projects');
     window.history.pushState(null, '', `/projects/${categoryId}/${projectId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToServices = () => {
+    setHasEntered(true);
+    setCurrentView('services');
+    window.history.pushState(null, '', '/services');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToBlog = () => {
+    setHasEntered(true);
+    setCurrentView('blog');
+    window.history.pushState(null, '', '/blog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -221,21 +278,86 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen selection:bg-[#EAA827] selection:text-black relative overflow-x-hidden font-sans transition-colors duration-500 ${hasEntered ? (isDarkMode ? 'bg-[#0A0C0F] text-[#F3F4F6]' : 'bg-[#EAEAEA] text-[#14171A]') : 'bg-[#04151F] text-white'
+    <div className={`min-h-screen selection:bg-[#EAA827] selection:text-black relative overflow-x-clip font-sans transition-colors duration-500 ${hasEntered ? (isDarkMode ? 'bg-[#0A0C0F] text-[#F3F4F6]' : 'bg-[#EAEAEA] text-[#14171A]') : 'bg-[#0E1318] text-white'
       }`}>
 
-      {/* 3D Cinematic Landing Screen (Only runs until entered) */}
+      {/* Desktop: Cartoonish 3D Scroll Room Intro | Mobile: Lightweight Landing Loader */}
       {!hasEntered && (
-        <LandingPage onEnter={() => setHasEntered(true)} />
+        isDesktop ? (
+          <CartoonLabIntro isDarkMode={isDarkMode} onEnter={handleIntroComplete} />
+        ) : (
+          <LandingPage onEnter={handleIntroComplete} />
+        )
       )}
 
-      {/* Main 2D Editorial Portfolio Application */}
-      <div className={`transition-opacity duration-700 border-x ${isDarkMode ? 'border-white/15' : 'border-black/15'} ${hasEntered ? 'opacity-100' : 'opacity-0'}`}>
+      {/* Smooth Blur-to-Clear Reveal Overlay Right After Intro Completes */}
+      {introBlurReveal && (
+        <div
+          aria-hidden="true"
+          className={`fixed inset-0 z-[100] pointer-events-none transition-all duration-700 ease-out animate-[fadeOutBlur_750ms_ease-out_forwards] ${
+            isDarkMode ? 'bg-[#0A0C0F]' : 'bg-[#EAEAEA]'
+          }`}
+          style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)' }}
+        />
+      )}
+
+      {/* Main 2D Editorial Portfolio Application (Original Full Width + Double Vertical Framing Lines on Both Sides) */}
+      <div className={`w-full relative transition-opacity duration-700 ${hasEntered ? 'opacity-100 block' : 'opacity-0 hidden'}`}>
+        {/* Left & Right Double Vertical Framing Rails (Desktop Only, Aligned to max-w-7xl Edges Across All Pages) */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-7xl z-30"
+        >
+          <div
+            className={`absolute inset-y-0 left-0 w-1.5 ${
+              isDarkMode
+                ? 'border-l border-[#EAA827]/65 border-r border-r-white/20'
+                : 'border-l border-black/40 border-r border-r-black/15'
+            }`}
+          />
+          <div
+            className={`absolute inset-y-0 right-0 w-1.5 ${
+              isDarkMode
+                ? 'border-r border-[#EAA827]/65 border-l border-l-white/20'
+                : 'border-r border-black/40 border-l border-l-black/15'
+            }`}
+          />
+        </div>
+
+        {/* Top Viewport Progressive Blur & Fade Strip */}
+        <div
+          aria-hidden="true"
+          style={{
+            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 100%)',
+          }}
+          className={`pointer-events-none fixed top-0 inset-x-0 h-16 sm:h-20 z-40 backdrop-blur-md transition-colors duration-500 ${
+            isDarkMode
+              ? 'bg-gradient-to-b from-[#0A0C0F]/75 via-[#0A0C0F]/35 to-transparent'
+              : 'bg-gradient-to-b from-[#EAEAEA]/80 via-[#EAEAEA]/35 to-transparent'
+          }`}
+        />
+
+        {/* Bottom Viewport Progressive Blur & Fade Strip (Behind Floating Navbar) */}
+        <div
+          aria-hidden="true"
+          style={{
+            maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 100%)',
+          }}
+          className={`pointer-events-none fixed bottom-0 inset-x-0 h-28 sm:h-32 z-40 backdrop-blur-md transition-colors duration-500 ${
+            isDarkMode
+              ? 'bg-gradient-to-t from-[#0A0C0F]/75 via-[#0A0C0F]/35 to-transparent'
+              : 'bg-gradient-to-t from-[#EAEAEA]/80 via-[#EAEAEA]/35 to-transparent'
+          }`}
+        />
         <Navbar
           onShowLanding={() => setHasEntered(false)}
           isDarkMode={isDarkMode}
           onToggleTheme={handleToggleTheme}
           onNavigateSection={handleNavigateSection}
+          onNavigateServices={navigateToServices}
+          onNavigateBlog={navigateToBlog}
         />
         {currentView === 'legal' ? (
           <LegalPage
@@ -251,6 +373,18 @@ export default function App() {
             onBackToHome={navigateToHome}
             onSelectCategory={navigateToProjectCategory}
             onSelectProject={navigateToProjectDetail}
+            onNavigateLegal={navigateToLegal}
+          />
+        ) : currentView === 'services' ? (
+          <ServicesPage
+            isDarkMode={isDarkMode}
+            onBackToHome={navigateToHome}
+            onNavigateLegal={navigateToLegal}
+          />
+        ) : currentView === 'blog' ? (
+          <BlogPage
+            isDarkMode={isDarkMode}
+            onBackToHome={navigateToHome}
             onNavigateLegal={navigateToLegal}
           />
         ) : (
@@ -273,7 +407,7 @@ export default function App() {
               <SectionDivider />
               <ContactSection />
             </main>
-            <Footer onNavigateLegal={navigateToLegal} />
+            <Footer onNavigateLegal={navigateToLegal} onNavigateBlog={navigateToBlog} />
           </>
         )}
       </div>

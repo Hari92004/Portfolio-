@@ -15,8 +15,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #EAEAEA;
-  color: #14171A;
+  background-color: #0A0C0F;
+  color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
@@ -719,4 +719,17 @@ footer .location-dot {
 
 .animate-profile-flip-once {
   animation: profileFlipOnce 3.2s cubic-bezier(0.45, 0.05, 0.2, 1) 0.55s 1 forwards;
+}
+
+@keyframes fadeOutBlur {
+  0% {
+    opacity: 1;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  100% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
 }

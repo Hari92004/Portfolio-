@@ -11,8 +11,11 @@ import {
   Bot, 
   Braces, 
   Wrench,
-  Globe
+  Globe,
+  Zap
 } from 'lucide-react';
+import BlurReveal from './BlurReveal';
+import LetterPopText from './LetterPopText';
 
 export default function SkillsSection() {
   const stackCategories = [
@@ -156,8 +159,8 @@ export default function SkillsSection() {
         );
       case 'fastapi':
         return (
-          <span className="w-3.5 h-3.5 rounded-full bg-[#059669] text-white text-[7px] font-bold flex items-center justify-center">
-            ⚡
+          <span className="w-3.5 h-3.5 rounded-full bg-[#059669] text-white flex items-center justify-center">
+            <Zap className="w-2.5 h-2.5 fill-current" />
           </span>
         );
       case 'mongo':
@@ -266,18 +269,20 @@ export default function SkillsSection() {
         </div>
 
         {/* Section Headline */}
-        <div className="mb-8 sm:mb-10">
-          <span className="text-3xl sm:text-4xl font-serif font-black text-[#EAA827] leading-none select-none inline-block mr-1">
-            &ldquo;
-          </span>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl poppins-black tracking-tight text-[#14171A] inline-block">
-            TECHNICAL{' '}
-            <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl bg-[#EAA827] text-black text-xl sm:text-3xl lg:text-4xl poppins-black inline-block align-middle shadow-sm mx-1">
-              SKILLS
+        <BlurReveal>
+          <div className="mb-8 sm:mb-10">
+            <span className="text-3xl sm:text-4xl font-serif font-black text-[#EAA827] leading-none select-none inline-block mr-1">
+              &ldquo;
             </span>
-            <span className="text-[#EAA827]">.</span>
-          </h2>
-        </div>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl poppins-black tracking-tight text-[#14171A] inline-block">
+              <LetterPopText text="TECHNICAL" />{' '}
+              <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl bg-[#EAA827] text-black text-xl sm:text-3xl lg:text-4xl poppins-black inline-block align-middle shadow-sm mx-1">
+                <LetterPopText text="SKILLS" baseDelay={180} />
+              </span>
+              <span className="text-[#EAA827]">.</span>
+            </h2>
+          </div>
+        </BlurReveal>
 
         {/* ================= ROW-BY-ROW STACK TABLE (SEAMLESS CANVAS) ================= */}
         <div className="divide-y divide-black/15 border-y border-black/15">
@@ -299,15 +304,16 @@ export default function SkillsSection() {
               {/* Right Column: Pill Badges */}
               <div className="flex flex-wrap gap-2 sm:gap-2.5 items-center flex-1">
                 {row.skills.map((skill, sIdx) => (
-                  <div
-                    key={sIdx}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/15 hover:border-black text-xs sm:text-[13px] font-semibold text-[#14171A] transition-all duration-200 cursor-default shadow-2xs group/pill hover:-translate-y-0.5 hover:shadow-xs"
-                  >
-                    <span className="shrink-0 flex items-center justify-center">
-                      {renderIcon(skill.icon)}
-                    </span>
-                    <span className="truncate">{skill.name}</span>
-                  </div>
+                  <BlurReveal key={sIdx} delay={sIdx * 65}>
+                    <div
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/15 hover:border-black text-xs sm:text-[13px] font-semibold text-[#14171A] transition-all duration-200 cursor-default shadow-2xs group/pill hover:-translate-y-0.5 hover:shadow-xs"
+                    >
+                      <span className="shrink-0 flex items-center justify-center">
+                        {renderIcon(skill.icon)}
+                      </span>
+                      <span className="truncate">{skill.name}</span>
+                    </div>
+                  </BlurReveal>
                 ))}
               </div>
             </div>
