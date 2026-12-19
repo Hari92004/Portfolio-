@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from './SocialIcons';
 import HariLedMatrix from './HariLedMatrix';
+import BlurReveal from './BlurReveal';
+import LetterPopText from './LetterPopText';
 
 export default function Footer({ onNavigateLegal, onNavigateBlog }) {
   const [currentTime, setCurrentTime] = useState('');
@@ -67,17 +69,20 @@ export default function Footer({ onNavigateLegal, onNavigateBlog }) {
         {/* Top Header Row: Signature & Philosophy Quote */}
         <div className="pb-8 sm:pb-10 border-b border-black/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="text-2xl sm:text-3xl font-['Patrick_Hand'] italic font-bold tracking-wide text-[#14171A]">
-            Hari Pangi
+            <LetterPopText text="Hari Pangi" rootMargin="0px 0px -20px 0px" />
           </div>
-          <p className="text-xs sm:text-sm font-serif italic text-black/65 max-w-xl">
-            &ldquo;There is still so much I don&rsquo;t know, and that is exactly what keeps me moving.&rdquo;
-          </p>
+          <BlurReveal delay={80} rootMargin="0px 0px -20px 0px">
+            <p className="text-xs sm:text-sm font-serif italic text-black/65 max-w-xl">
+              &ldquo;There is still so much I don&rsquo;t know, and that is exactly what keeps me moving.&rdquo;
+            </p>
+          </BlurReveal>
         </div>
 
         {/* 4-Column Grid Structure */}
         <div className="pt-8 sm:pt-10 pb-10 sm:pb-12 border-b border-black/15 grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
 
           {/* Column 1: EXPLORE */}
+          <BlurReveal delay={0} rootMargin="0px 0px -20px 0px">
           <div>
             <h4 className="text-[11px] font-mono font-extrabold uppercase tracking-widest text-black/85 mb-4">
               EXPLORE
@@ -130,8 +135,10 @@ export default function Footer({ onNavigateLegal, onNavigateBlog }) {
               </li>
             </ul>
           </div>
+          </BlurReveal>
 
           {/* Column 2: PRODUCT */}
+          <BlurReveal delay={80} rootMargin="0px 0px -20px 0px">
           <div>
             <h4 className="text-[11px] font-mono font-extrabold uppercase tracking-widest text-black/85 mb-4">
               PRODUCT
@@ -141,8 +148,10 @@ export default function Footer({ onNavigateLegal, onNavigateBlog }) {
               <span>Building...</span>
             </div>
           </div>
+          </BlurReveal>
 
           {/* Column 3: RESOURCES */}
+          <BlurReveal delay={160} rootMargin="0px 0px -20px 0px">
           <div>
             <h4 className="text-[11px] font-mono font-extrabold uppercase tracking-widest text-black/85 mb-4">
               RESOURCES
@@ -159,8 +168,10 @@ export default function Footer({ onNavigateLegal, onNavigateBlog }) {
               </li>
             </ul>
           </div>
+          </BlurReveal>
 
           {/* Column 4: CONNECT */}
+          <BlurReveal delay={240} rootMargin="0px 0px -20px 0px">
           <div>
             <h4 className="text-[11px] font-mono font-extrabold uppercase tracking-widest text-black/85 mb-4">
               CONNECT
@@ -216,6 +227,7 @@ export default function Footer({ onNavigateLegal, onNavigateBlog }) {
               </li>
             </ul>
           </div>
+          </BlurReveal>
 
         </div>
 

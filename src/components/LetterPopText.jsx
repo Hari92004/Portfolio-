@@ -5,6 +5,7 @@ export default function LetterPopText({
   className = '',
   letterDelay = 34,
   baseDelay = 0,
+  rootMargin = '0px 0px -110px 0px',
 }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {
@@ -35,13 +36,13 @@ export default function LetterPopText({
       },
       {
         threshold: 0.05,
-        rootMargin: '0px 0px -110px 0px',
+        rootMargin,
       }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [rootMargin]);
 
   const words = text.split(' ');
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);

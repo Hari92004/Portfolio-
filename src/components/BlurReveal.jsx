@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function BlurReveal({ children, delay = 0, className = '' }) {
+export default function BlurReveal({ children, delay = 0, className = '', rootMargin = '0px 0px -110px 0px' }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
@@ -30,13 +30,13 @@ export default function BlurReveal({ children, delay = 0, className = '' }) {
       },
       {
         threshold: 0.02,
-        rootMargin: '0px 0px -110px 0px',
+        rootMargin,
       }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [rootMargin]);
 
   return (
     <div
